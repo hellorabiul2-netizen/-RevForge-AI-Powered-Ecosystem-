@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RevForge Global | AI-Powered B2B Revenue Agency</title>
+<meta name="description" content="RevForge Global — AI-Powered B2B Revenue Agency. Web Design, CV Writing, AI Tools & Custom Software.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,700&family=Montserrat:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --black:#000000;--black2:#050505;--black3:#0a0a0a;--black4:#111111;--black5:#181818;
+  --white:#ffffff;--white2:#f5f5f5;--white3:#e8e8e8;--white4:#cccccc;
+  --gray:#888888;--gray2:#555555;--gray3:#333333;
+  --accent:#ffffff;--border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.04);
+  --green:#4ade80;--red:#ef4444;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:'Montserrat',sans-serif;overflow-x:hidden;cursor:none;}
+
+/* ── LOADER ── */
+#loader{position:fixed;inset:0;background:var(--black);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;}
+#loader.done{animation:ldOut 0.8s ease forwards;}
+@keyframes ldOut{to{opacity:0;visibility:hidden;pointer-events:none;}}
+.ld-line{width:1px;height:80px;background:linear-gradient(var(--white),transparent);animation:ldLine 1.5s ease infinite;}
+@keyframes ldLine{0%{transform:scaleY(0);opacity:0;}50%{transform:scaleY(1);opacity:1;}100%{transform:scaleY(0);opacity:0;}}
+.ld-logo{font-family:'Cormorant',serif;font-size:48px;font-weight:300;color:var(--white);letter-spacing:12px;text-transform:uppercase;}
+.ld-sub{font-size:9px;font-weight:700;letter-spacing:6px;text-transform:uppercase;color:var(--gray);}
+.ld-bar-wrap{width:180px;height:1px;background:rgba(255,255,255,0.1);}
+.ld-bar-fill{height:1px;background:var(--white);width:0;animation:ldFill 2.5s cubic-bezier(0.4,0,0.2,1) forwards;}
+@keyframes ldFill{to{width:100%;}}
+.ld-num{font-family:'DM Mono',monospace;font-size:11px;color:var(--gray);letter-spacing:2px;}
+
+/* ── CURSOR ── */
+.cr{width:4px;height:4px;background:var(--white);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;top:0;left:0;}
+.cr-ring{width:32px;height:32px;border:1px solid rgba(255,255,255,0.3);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;top:0;left:0;transform:translate(-50%,-50%);transition:width 0.3s,height 0.3s,background 0.3s,border-color 0.3s;}
+.cr-ring.big{width:56px;height:56px;border-color:rgba(255,255,255,0.6);background:rgba(255,255,255,0.04);}
+
+/* ── PROGRESS ── */
+#prog{position:fixed;top:0;left:0;height:1px;background:var(--white);z-index:10001;width:0;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:72px;display:flex;justify-content:space-between;align-items:center;padding:0 6%;background:rgba(0,0,0,0.9);backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);border-bottom:1px solid var(--border);}
+nav.scrolled{height:62px;background:rgba(0,0,0,0.98);}
+.logo{font-family:'Cormorant',serif;font-size:22px;font-weight:300;color:var(--white);letter-spacing:6px;text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:12px;}
+.logo-status{width:5px;height:5px;background:var(--green);border-radius:50%;box-shadow:0 0 8px var(--green);animation:blink 2.5s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.2;}}
+.logo em{font-style:italic;font-weight:700;letter-spacing:3px;}
+.nl{display:flex;gap:32px;}
+.nl a{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gray);text-decoration:none;transition:color 0.3s;position:relative;padding-bottom:3px;}
+.nl a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--white);transition:width 0.4s;}
+.nl a:hover{color:var(--white);}
+.nl a:hover::after{width:100%;}
+.nr{display:flex;gap:10px;align-items:center;}
+.n-login{background:none;border:1px solid var(--border);color:var(--gray);padding:8px 18px;font-size:8px;font-weight:700;letter-spacing:3px;text-transform:uppercase;cursor:pointer;font-family:'Montserrat',sans-serif;transition:all 0.3s;}
+.n-login:hover{border-color:rgba(255,255,255,0.4);color:var(--white);}
+.n-cta{background:var(--white);color:var(--black);padding:9px 22px;font-size:8px;font-weight:800;letter-spacing:3px;text-transform:uppercase;text-decoration:none;transition:all 0.3s;border:none;cursor:pointer;font-family:'Montserrat',sans-serif;}
+.n-cta:hover{background:var(--white2);box-shadow:0 0 40px rgba(255,255,255,0.2);}
+.hbg{display:none;background:none;border:none;color:var(--white);font-size:20px;cursor:pointer;}
+
+/* ── MOB ── */
+.mob{display:none;position:fixed;top:72px;left:0;right:0;background:rgba(0,0,0,0.99);z-index:999;flex-direction:column;padding:32px 6%;border-bottom:1px solid var(--border);}
+.mob.open{display:flex;}
+.mob a,.mob button{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gray);text-decoration:none;padding:14px 0;border-bottom:1px solid var(--border2);background:none;border-left:none;border-right:none;border-top:none;text-align:left;font-family:'Montserrat',sans-serif;cursor:pointer;width:100%;transition:color 0.3s;font-weight:500;}
+.mob a:hover,.mob button:hover{color:var(--white);}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;align-items:center;padding:140px 6% 100px;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&q=90&fit=crop') center/cover;opacity:0.04;animation:hzoom 30s ease-in-out infinite alternate;}
+@keyframes hzoom{from{transform:scale(1);}to{transform:scale(1.06);}}
+.hero-ov{position:absolute;inset:0;background:radial-gradient(ellipse 100% 100% at 50% 0%,rgba(0,0,0,0.6) 0%,rgba(0,0,0,0.98) 60%);}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.015) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.015) 1px,transparent 1px);background-size:100px 100px;}
+.hero-vline{position:absolute;top:0;bottom:0;left:6%;width:1px;background:linear-gradient(transparent,rgba(255,255,255,0.06),transparent);}
+.hero-c{position:relative;z-index:2;max-width:1100px;}
+.hero-eyebrow{display:flex;align-items:center;gap:16px;margin-bottom:44px;opacity:0;animation:fu 1s 0.5s ease forwards;}
+.hero-eyebrow-line{width:44px;height:1px;background:var(--white);}
+.hero-eyebrow span{font-size:8px;font-weight:800;letter-spacing:5px;text-transform:uppercase;color:var(--gray);}
+.hero-eyebrow-dot{width:5px;height:5px;background:var(--green);border-radius:50%;box-shadow:0 0 8px var(--green);}
+@keyframes fu{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+h1.hh{font-family:'Cormorant',serif;font-size:clamp(72px,11vw,160px);font-weight:300;line-height:0.88;letter-spacing:-3px;opacity:0;animation:fu 1.4s 0.7s ease forwards;}
+h1.hh strong{font-weight:700;display:block;}
+h1.hh em{font-style:italic;display:block;font-weight:300;}
+h1.hh .out{-webkit-text-stroke:1px rgba(255,255,255,0.2);color:transparent;display:block;}
+.hero-desc{font-size:14px;color:var(--gray);max-width:480px;line-height:2;margin:36px 0 50px;opacity:0;animation:fu 1.4s 0.9s ease forwards;font-weight:300;letter-spacing:0.5px;}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:fu 1.4s 1.1s ease forwards;}
+.btn-w{background:var(--white);color:var(--black);padding:18px 42px;font-size:8px;font-weight:800;letter-spacing:4px;text-transform:uppercase;text-decoration:none;transition:all 0.4s;display:inline-flex;align-items:center;gap:12px;border:none;cursor:pointer;font-family:'Montserrat',sans-serif;position:relative;overflow:hidden;}
+.btn-w::before{content:'';position:absolute;inset:0;background:linear-gradient(45deg,transparent,rgba(0,0,0,0.08),transparent);transform:translateX(-100%);transition:transform 0.6s;}
+.btn-w:hover::before{transform:translateX(100%);}
+.btn-w:hover{background:var(--white2);transform:translateY(-4px);box-shadow:0 32px 80px rgba(255,255,255,0.15);}
+.btn-bdr{border:1px solid rgba(255,255,255,0.2);color:var(--white);padding:18px 42px;font-size:8px;font-weight:700;letter-spacing:4px;text-transform:uppercase;text-decoration:none;transition:all 0.35s;display:inline-flex;align-items:center;gap:12px;}
+.btn-bdr:hover{border-color:var(--white);transform:translateY(-3px);}
+.hero-stats{display:flex;gap:60px;margin-top:80px;padding-top:52px;border-top:1px solid var(--border);opacity:0;animation:fu 1.4s 1.3s ease forwards;flex-wrap:wrap;}
+.sv{font-family:'Cormorant',serif;font-size:58px;font-weight:700;color:var(--white);line-height:1;}
+.sl{font-size:8px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gray);margin-top:6px;}
+.hero-index{position:absolute;bottom:36px;right:6%;font-family:'DM Mono',monospace;font-size:9px;color:var(--gray2);letter-spacing:2px;writing-mode:vertical-rl;z-index:2;}
+
+/* ── MARQUEE ── */
+.mq{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:16px 0;overflow:hidden;background:var(--black2);}
+.mq-t{display:flex;animation:mqs 28s linear infinite;white-space:nowrap;}
+.mq-t span{font-size:9px;font-weight:800;letter-spacing:6px;text-transform:uppercase;color:var(--gray2);padding:0 44px;}
+.mq-t span::after{content:"—";margin-left:44px;color:var(--gray3);}
+@keyframes mqs{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ── SECTION ── */
+.sec{padding:130px 6%;position:relative;}
+.slbl{font-size:8px;font-weight:800;letter-spacing:5px;text-transform:uppercase;color:var(--gray);display:flex;align-items:center;gap:16px;margin-bottom:22px;}
+.slbl::before{content:'';width:36px;height:1px;background:var(--white);}
+h2.sh{font-family:'Cormorant',serif;font-size:clamp(44px,7vw,96px);font-weight:300;line-height:0.9;letter-spacing:-2px;margin-bottom:20px;}
+h2.sh em{font-style:italic;}
+h2.sh strong{font-weight:700;}
+.ssub{font-size:13px;color:var(--gray);max-width:500px;line-height:2;margin-bottom:70px;font-weight:300;letter-spacing:0.3px;}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(50px);transition:all 1.2s cubic-bezier(0.16,1,0.3,1);}
+.rv.on{opacity:1;transform:none;}
+.rvl{opacity:0;transform:translateX(-50px);transition:all 1.2s cubic-bezier(0.16,1,0.3,1);}
+.rvl.on{opacity:1;transform:none;}
+.rvr{opacity:0;transform:translateX(50px);transition:all 1.2s cubic-bezier(0.16,1,0.3,1);}
+.rvr.on{opacity:1;transform:none;}
+
+/* ── ABOUT ── */
+.about-wrap{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--black2);}
+.about-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;padding:110px 6%;}
+.about-img-wrap{position:relative;aspect-ratio:3/4;overflow:hidden;}
+.about-img-wrap img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%) contrast(1.1);transition:transform 1s;}
+.about-img-wrap:hover img{transform:scale(1.04);}
+.about-img-ov{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,rgba(0,0,0,0.9));}
+.about-caption{position:absolute;bottom:24px;left:24px;right:24px;}
+.about-caption p{font-size:8px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gray);border-top:1px solid rgba(255,255,255,0.1);padding-top:12px;}
+.about-t h2{font-family:'Cormorant',serif;font-size:clamp(36px,4.5vw,62px);font-weight:300;line-height:1.05;margin-bottom:22px;letter-spacing:-1px;}
+.about-t h2 em{font-style:italic;}
+.about-t p{font-size:12px;color:var(--gray);line-height:2;margin-bottom:16px;font-weight:300;letter-spacing:0.3px;}
+.about-nums{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px;padding-top:36px;border-top:1px solid var(--border);}
+.an-val{font-family:'Cormorant',serif;font-size:42px;font-weight:700;color:var(--white);line-height:1;}
+.an-lbl{font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-top:4px;}
+
+/* ── SERVICES ── */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border);}
+.svc-c{padding:48px 42px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);position:relative;overflow:hidden;cursor:pointer;transition:all 0.5s cubic-bezier(0.16,1,0.3,1);}
+.svc-c:nth-child(3n){border-right:none;}
+.svc-c:nth-last-child(-n+3){border-bottom:none;}
+.svc-c::before{content:'';position:absolute;inset:0;background:var(--white);transform:scaleY(0);transform-origin:bottom;transition:transform 0.5s cubic-bezier(0.16,1,0.3,1);z-index:0;}
+.svc-c:hover::before{transform:scaleY(1);}
+.svc-c:hover{color:var(--black);}
+.svc-c>*{position:relative;z-index:1;}
+.svc-c:hover .svc-n,.svc-c:hover .svc-c-p,.svc-c:hover .svc-lnk{color:var(--black)!important;}
+.svc-c:hover .svc-tag{background:rgba(0,0,0,0.08);border-color:rgba(0,0,0,0.15);color:var(--black);}
+.svc-n{font-family:'DM Mono',monospace;font-size:9px;color:var(--gray2);letter-spacing:2px;margin-bottom:32px;}
+.svc-ico{font-size:32px;margin-bottom:20px;display:block;transition:transform 0.4s;}
+.svc-c:hover .svc-ico{transform:scale(1.2) rotate(-5deg);}
+.svc-c h3{font-family:'Cormorant',serif;font-size:26px;font-weight:600;margin-bottom:14px;line-height:1.2;}
+.svc-c-p{font-size:11px;color:var(--gray);line-height:1.9;margin-bottom:24px;font-weight:300;transition:color 0.3s;}
+.svc-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:24px;}
+.svc-tag{font-size:7px;font-weight:800;letter-spacing:1.5px;padding:3px 10px;background:rgba(255,255,255,0.05);border:1px solid var(--border);color:var(--gray);text-transform:uppercase;transition:all 0.3s;}
+.svc-lnk{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray);display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:all 0.3s;}
+.svc-c:hover .svc-lnk{gap:16px;}
+
+/* ── TOGGLE ── */
+.tog-wrap{display:flex;align-items:center;gap:18px;margin-bottom:52px;}
+.tog-lbl{font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gray2);transition:color 0.3s;}
+.tog-lbl.on{color:var(--white);}
+.tog{width:54px;height:28px;background:var(--black4);border:1px solid var(--border);border-radius:14px;cursor:pointer;position:relative;transition:border-color 0.3s;}
+.tog.on{border-color:rgba(255,255,255,0.3);}
+.tog-b{width:20px;height:20px;background:var(--white);border-radius:50%;position:absolute;top:3px;left:3px;transition:transform 0.4s cubic-bezier(0.16,1,0.3,1);}
+.tog.intl .tog-b{transform:translateX(26px);}
+
+/* ── WEB DESIGN ── */
+.wd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);}
+.wd-c{background:var(--black2);overflow:hidden;position:relative;transition:all 0.5s cubic-bezier(0.16,1,0.3,1);}
+.wd-c:hover{background:var(--black3);}
+.wd-img{height:200px;overflow:hidden;position:relative;}
+.wd-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%) brightness(0.4);transition:all 0.8s;}
+.wd-c:hover .wd-img img{transform:scale(1.08);filter:grayscale(60%) brightness(0.5);}
+.wd-img-ov{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 20%,var(--black2) 100%);}
+.wd-pbadge{position:absolute;top:14px;right:14px;background:rgba(0,0,0,0.9);border:1px solid rgba(255,255,255,0.1);padding:6px 14px;backdrop-filter:blur(12px);}
+.wd-p-bdt{font-family:'Cormorant',serif;font-size:19px;font-weight:700;color:var(--white);}
+.wd-p-usd{font-family:'Cormorant',serif;font-size:19px;font-weight:700;color:var(--white);display:none;}
+.wd-body{padding:28px 30px 32px;}
+.wd-c h3{font-family:'Cormorant',serif;font-size:21px;font-weight:600;margin-bottom:10px;}
+.wd-c p{font-size:11px;color:var(--gray);line-height:1.8;margin-bottom:14px;font-weight:300;}
+.wd-feats{list-style:none;margin-bottom:18px;}
+.wd-feats li{font-size:10px;color:var(--gray2);padding:3px 0;display:flex;align-items:center;gap:8px;}
+.wd-feats li::before{content:'→';color:var(--white);font-size:9px;}
+.wd-btn{display:block;margin:0 30px 24px;padding:11px;background:transparent;border:1px solid var(--border);color:var(--gray);font-size:8px;font-weight:800;letter-spacing:3px;text-transform:uppercase;text-align:center;text-decoration:none;transition:all 0.35s;font-family:'Montserrat',sans-serif;}
+.wd-c:hover .wd-btn{background:var(--white);color:var(--black);border-color:var(--white);}
+body.intl .wd-p-bdt{display:none;}
+body.intl .wd-p-usd{display:block;}
+
+/* ── CV ── */
+.cv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);}
+.cv-c{background:var(--black2);overflow:hidden;transition:all 0.4s;position:relative;}
+.cv-c:hover{background:var(--black3);}
+.cv-img{height:180px;overflow:hidden;position:relative;}
+.cv-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%) brightness(0.35);transition:transform 0.8s;}
+.cv-c:hover .cv-img img{transform:scale(1.06);}
+.cv-img-ov{position:absolute;inset:0;background:linear-gradient(to bottom,transparent,var(--black2) 90%);}
+.cv-body{padding:32px 36px 38px;}
+.cv-badge{display:inline-block;border:1px solid var(--border);padding:4px 12px;font-size:7px;font-weight:800;letter-spacing:2px;color:var(--gray);text-transform:uppercase;margin-bottom:16px;}
+.cv-c h3{font-family:'Cormorant',serif;font-size:30px;font-weight:600;margin-bottom:14px;line-height:1.1;}
+.cv-c p{font-size:11px;color:var(--gray);line-height:1.9;margin-bottom:20px;font-weight:300;}
+.cv-list{list-style:none;margin-bottom:26px;}
+.cv-list li{font-size:10px;color:var(--gray);padding:6px 0;border-bottom:1px solid var(--border2);display:flex;align-items:flex-start;gap:10px;}
+.cv-list li::before{content:'—';color:var(--white);font-size:8px;margin-top:3px;flex-shrink:0;}
+.cv-price-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:22px;}
+.cv-p{font-family:'Cormorant',serif;font-size:48px;font-weight:700;color:var(--white);line-height:1;}
+.cv-p-sub{font-family:'DM Mono',monospace;font-size:12px;color:var(--gray);}
+.p-bd{display:flex;}
+.p-intl{display:none;}
+body.intl .p-bd{display:none;}
+body.intl .p-intl{display:flex;}
+
+/* ── PRODUCTS ── */
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border);}
+.prod-c{padding:44px 40px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);position:relative;overflow:hidden;cursor:pointer;transition:background 0.4s;}
+.prod-c:nth-child(3n){border-right:none;}
+.prod-c:nth-last-child(-n+3){border-bottom:none;}
+.prod-c:hover{background:var(--black3);}
+.prod-c::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--white);transform:scaleX(0);transition:transform 0.5s;transform-origin:left;}
+.prod-c:hover::after{transform:scaleX(1);}
+.prod-n{font-family:'DM Mono',monospace;font-size:9px;color:var(--gray2);letter-spacing:2px;margin-bottom:28px;}
+.prod-ico{font-size:30px;margin-bottom:18px;display:block;}
+.prod-c h3{font-family:'Cormorant',serif;font-size:23px;font-weight:600;margin-bottom:11px;line-height:1.2;}
+.prod-c p{font-size:11px;color:var(--gray);line-height:1.85;margin-bottom:18px;font-weight:300;}
+.prod-tag{display:inline-block;font-size:7px;font-weight:800;letter-spacing:2px;padding:3px 10px;border:1px solid var(--border);color:var(--gray);text-transform:uppercase;margin-bottom:18px;}
+.prod-lnk{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray);display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:all 0.3s;}
+.prod-c:hover .prod-lnk{color:var(--white);gap:14px;}
+.custom-strip{border:1px solid var(--border);padding:48px 54px;margin-top:1px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:30px;position:relative;overflow:hidden;}
+.custom-strip::before{content:'⚙';position:absolute;right:50px;top:50%;transform:translateY(-50%);font-size:130px;opacity:0.02;pointer-events:none;}
+.custom-strip h3{font-family:'Cormorant',serif;font-size:40px;font-weight:300;margin-bottom:10px;line-height:1;}
+.custom-strip h3 em{font-style:italic;font-weight:700;}
+.custom-strip p{font-size:12px;color:var(--gray);max-width:520px;line-height:1.9;font-weight:300;}
+
+/* ── DISCOUNT ── */
+.disc-sec{background:var(--black2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.disc-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;padding:110px 6%;}
+.disc-text h2{font-family:'Cormorant',serif;font-size:clamp(36px,5vw,68px);font-weight:300;line-height:0.95;letter-spacing:-1.5px;margin-bottom:20px;}
+.disc-text h2 em{font-style:italic;}
+.disc-text p{font-size:12px;color:var(--gray);line-height:2;margin-bottom:26px;font-weight:300;}
+.disc-perks{list-style:none;margin-bottom:32px;}
+.disc-perks li{font-size:11px;color:var(--gray);padding:10px 0;border-bottom:1px solid var(--border2);display:flex;align-items:center;gap:14px;}
+.disc-perks li::before{content:'★';color:var(--white);font-size:9px;}
+.disc-box{background:var(--black);border:1px solid var(--border);padding:46px 42px;position:relative;}
+.disc-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--white);}
+.disc-box h3{font-family:'Cormorant',serif;font-size:24px;font-weight:600;margin-bottom:10px;}
+.disc-box p{font-size:11px;color:var(--gray);margin-bottom:26px;font-weight:300;line-height:1.8;}
+.disc-inp-row{display:flex;margin-bottom:16px;}
+.disc-inp{flex:1;background:var(--black2);border:1px solid var(--border);border-right:none;color:var(--white);padding:13px 16px;font-size:12px;font-family:'Montserrat',sans-serif;outline:none;letter-spacing:3px;text-transform:uppercase;transition:border-color 0.3s;font-weight:500;}
+.disc-inp:focus{border-color:rgba(255,255,255,0.3);}
+.disc-btn{background:var(--white);color:var(--black);padding:13px 24px;font-size:8px;font-weight:800;letter-spacing:3px;text-transform:uppercase;border:none;cursor:pointer;font-family:'Montserrat',sans-serif;transition:background 0.3s;}
+.disc-btn:hover{background:var(--white2);}
+.disc-res{display:none;padding:14px 16px;font-size:11px;margin-bottom:16px;border:1px solid;}
+.disc-res.ok{background:rgba(74,222,128,0.05);border-color:rgba(74,222,128,0.2);color:var(--green);}
+.disc-res.no{background:rgba(239,68,68,0.05);border-color:rgba(239,68,68,0.2);color:var(--red);}
+.disc-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px;}
+.dtier{background:var(--black2);border:1px solid var(--border);padding:18px;text-align:center;transition:all 0.3s;cursor:default;}
+.dtier:hover{border-color:rgba(255,255,255,0.2);}
+.dp{font-family:'Cormorant',serif;font-size:30px;font-weight:700;color:var(--white);}
+.dn{font-size:7px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-top:5px;}
+
+/* ── LOGIN MODAL ── */
+.modal-ov{position:fixed;inset:0;background:rgba(0,0,0,0.96);backdrop-filter:blur(30px);z-index:9000;display:none;align-items:center;justify-content:center;padding:20px;}
+.modal-ov.open{display:flex;}
+.modal{background:var(--black2);border:1px solid var(--border);padding:56px 50px;max-width:440px;width:100%;position:relative;animation:min 0.6s cubic-bezier(0.16,1,0.3,1);}
+@keyframes min{from{opacity:0;transform:scale(0.9) translateY(20px);}to{opacity:1;transform:none;}}
+.modal::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--white);}
+.mcls{position:absolute;top:18px;right:18px;background:none;border:none;color:var(--gray);font-size:20px;cursor:pointer;transition:color 0.3s;}
+.mcls:hover{color:var(--white);}
+.m-logo{font-family:'Cormorant',serif;font-size:18px;font-weight:300;color:var(--white);letter-spacing:5px;text-transform:uppercase;margin-bottom:32px;}
+.mstep{display:none;}
+.mstep.on{display:block;}
+.m-title{font-family:'Cormorant',serif;font-size:32px;font-weight:600;margin-bottom:10px;line-height:1.1;}
+.m-sub{font-size:11px;color:var(--gray);margin-bottom:28px;line-height:1.9;font-weight:300;}
+.m-lbl{font-size:8px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gray);display:block;margin-bottom:8px;}
+.m-inp{width:100%;background:var(--black);border:1px solid var(--border);color:var(--white);padding:14px 16px;font-size:13px;font-family:'Montserrat',sans-serif;outline:none;transition:border-color 0.3s;margin-bottom:20px;font-weight:300;}
+.m-inp:focus{border-color:rgba(255,255,255,0.3);}
+.m-btn{width:100%;background:var(--white);color:var(--black);padding:15px;font-size:8px;font-weight:800;letter-spacing:3px;text-transform:uppercase;border:none;cursor:pointer;font-family:'Montserrat',sans-serif;transition:all 0.3s;margin-bottom:12px;}
+.m-btn:hover{background:var(--white2);box-shadow:0 16px 50px rgba(255,255,255,0.15);}
+.otp-row{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:20px;}
+.otp-c{background:var(--black);border:1px solid var(--border);color:var(--white);text-align:center;padding:15px 0;font-size:22px;font-family:'DM Mono',monospace;outline:none;transition:border-color 0.3s;}
+.otp-c:focus{border-color:rgba(255,255,255,0.4);}
+.m-back{background:none;border:none;color:var(--gray);font-size:9px;font-weight:700;letter-spacing:2px;cursor:pointer;font-family:'Montserrat',sans-serif;transition:color 0.3s;text-transform:uppercase;}
+.m-back:hover{color:var(--white);}
+.m-note{font-size:9px;color:var(--gray);text-align:center;margin-top:10px;}
+.m-note a{color:var(--white);cursor:pointer;text-decoration:none;}
+.m-badge{background:rgba(255,255,255,0.04);border:1px solid var(--border);padding:16px 20px;display:flex;align-items:center;gap:14px;margin-bottom:24px;}
+.m-badge-i{font-size:28px;}
+.m-badge-t strong{color:var(--white);display:block;font-size:11px;margin-bottom:3px;letter-spacing:1px;}
+.m-badge-t span{font-size:10px;color:var(--gray);}
+
+/* ── BOOKING ── */
+.booking-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:40px;}
+.booking-inner h2{font-family:'Cormorant',serif;font-size:clamp(38px,5.5vw,72px);font-weight:300;line-height:0.95;letter-spacing:-1.5px;margin-bottom:16px;}
+.booking-inner h2 em{font-style:italic;}
+.booking-inner p{font-size:12px;color:var(--gray);max-width:420px;line-height:2;font-weight:300;}
+
+/* ── SOCIAL ── */
+.soc-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:1px;margin:54px 0;background:var(--border);}
+.soc-c{display:inline-flex;align-items:center;gap:14px;padding:20px 32px;background:var(--black2);color:var(--white);text-decoration:none;font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;transition:all 0.35s;position:relative;overflow:hidden;min-width:160px;justify-content:center;}
+.soc-c::before{content:'';position:absolute;inset:0;background:var(--white);transform:translateY(100%);transition:transform 0.4s cubic-bezier(0.16,1,0.3,1);z-index:0;}
+.soc-c:hover::before{transform:translateY(0);}
+.soc-c:hover{color:var(--black);}
+.soc-c>*{position:relative;z-index:1;}
+.si{font-size:20px;}
+.soc-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:8px;}
+
+/* ── CONTACT ── */
+.contact-inner{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:start;}
+.c-info h2{font-family:'Cormorant',serif;font-size:clamp(36px,5vw,64px);font-weight:300;line-height:0.95;letter-spacing:-1.5px;margin-bottom:20px;}
+.c-info h2 em{font-style:italic;}
+.c-info p{font-size:12px;color:var(--gray);line-height:2;margin-bottom:32px;font-weight:300;}
+.c-items{display:flex;flex-direction:column;gap:0;border:1px solid var(--border);}
+.c-item{display:flex;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px solid var(--border2);transition:background 0.3s;}
+.c-item:last-child{border-bottom:none;}
+.c-item:hover{background:var(--black2);}
+.c-icon{width:36px;height:36px;background:rgba(255,255,255,0.04);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.c-item a,.c-item span{font-size:11px;color:var(--gray);text-decoration:none;transition:color 0.3s;font-weight:300;}
+.c-item:hover a{color:var(--white);}
+.c-form{background:var(--black2);border:1px solid var(--border);padding:50px 44px;position:relative;}
+.c-form::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--white);}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.f-g{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
+.f-lbl{font-size:8px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gray);}
+.f-i,.f-s,.f-ta{background:var(--black);border:1px solid var(--border);color:var(--white);padding:13px 16px;font-size:12px;font-family:'Montserrat',sans-serif;transition:border-color 0.3s;outline:none;width:100%;font-weight:300;}
+.f-i:focus,.f-s:focus,.f-ta:focus{border-color:rgba(255,255,255,0.25);}
+.f-s{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23888' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;}
+.f-s option{background:var(--black2);}
+.f-ta{min-height:130px;resize:vertical;}
+.f-sub{background:var(--white);color:var(--black);padding:16px 36px;font-size:8px;font-weight:800;letter-spacing:3px;text-transform:uppercase;border:none;cursor:pointer;font-family:'Montserrat',sans-serif;transition:all 0.4s;display:inline-flex;align-items:center;gap:10px;margin-top:6px;}
+.f-sub:hover{background:var(--white2);transform:translateY(-2px);box-shadow:0 20px 50px rgba(255,255,255,0.12);}
+.f-ok{display:none;background:rgba(74,222,128,0.05);border:1px solid rgba(74,222,128,0.2);color:var(--green);padding:14px;font-size:11px;margin-top:14px;font-weight:300;}
+
+/* ── FOOTER ── */
+footer{background:var(--black2);border-top:1px solid var(--border);padding:80px 6% 36px;}
+.ft-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:52px;margin-bottom:60px;}
+.ft-logo{font-family:'Cormorant',serif;font-size:24px;font-weight:300;color:var(--white);letter-spacing:6px;text-transform:uppercase;margin-bottom:16px;}
+.ft-desc{font-size:11px;color:var(--gray);line-height:1.9;max-width:260px;font-weight:300;margin-bottom:24px;}
+.ft-socs{display:flex;gap:8px;}
+.ft-soc{width:34px;height:34px;background:var(--black);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;text-decoration:none;transition:all 0.3s;}
+.ft-soc:hover{border-color:rgba(255,255,255,0.3);transform:translateY(-2px);}
+.ft-col h4{font-size:8px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--white);margin-bottom:22px;}
+.ft-col a{display:block;font-size:11px;color:var(--gray);text-decoration:none;padding:5px 0;transition:color 0.3s;font-weight:300;}
+.ft-col a:hover{color:var(--white);}
+.ft-btm{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;padding-top:30px;border-top:1px solid var(--border);}
+.ft-copy,.ft-made{font-size:10px;color:var(--gray2);font-family:'DM Mono',monospace;}
+
+/* ── STICKY ── */
+.sticky{position:fixed;bottom:0;left:0;right:0;background:rgba(0,0,0,0.98);backdrop-filter:blur(30px);border-top:1px solid var(--border);padding:14px 6%;display:flex;align-items:center;justify-content:space-between;z-index:800;flex-wrap:wrap;gap:12px;transform:translateY(100%);transition:transform 0.5s cubic-bezier(0.16,1,0.3,1);}
+.sticky.show{transform:translateY(0);}
+.sticky-l{font-size:10px;color:var(--white);font-weight:500;letter-spacing:1px;}
+.sticky-l span{color:var(--gray);}
+.sticky-r{display:flex;gap:8px;}
+.sticky-r a{padding:9px 20px;font-size:8px;font-weight:800;letter-spacing:3px;text-transform:uppercase;text-decoration:none;font-family:'Montserrat',sans-serif;transition:all 0.3s;}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:80px;right:24px;background:var(--black2);border:1px solid var(--border);color:var(--white);padding:14px 22px;font-size:11px;z-index:9001;opacity:0;transform:translateY(10px);transition:all 0.4s;pointer-events:none;max-width:300px;line-height:1.6;font-weight:300;}
+.toast.show{opacity:1;transform:translateY(0);}
+
+/* ── CHATBOT ── */
+.chat-fab{position:fixed;bottom:28px;left:28px;width:54px;height:54px;background:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;z-index:8000;box-shadow:0 8px 40px rgba(255,255,255,0.15);transition:all 0.3s;border:none;}
+.chat-fab:hover{background:var(--white2);transform:scale(1.08);}
+.chat-badge{position:absolute;top:-3px;right:-3px;width:17px;height:17px;background:var(--red);border-radius:50%;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;color:#fff;animation:pop 0.5s 4s ease both;}
+@keyframes pop{from{transform:scale(0);}to{transform:scale(1);}}
+.chat-win{position:fixed;bottom:98px;left:28px;width:360px;background:var(--black2);border:1px solid var(--border);z-index:8000;display:none;flex-direction:column;box-shadow:0 40px 100px rgba(0,0,0,0.8);animation:cin 0.4s cubic-bezier(0.16,1,0.3,1);}
+@keyframes cin{from{opacity:0;transform:translateY(24px) scale(0.95);}to{opacity:1;transform:none;}}
+.chat-win.open{display:flex;}
+.chat-head{background:var(--black);border-bottom:1px solid var(--border);padding:16px 20px;display:flex;align-items:center;justify-content:space-between;}
+.ch-l{display:flex;align-items:center;gap:12px;}
+.ch-av{width:36px;height:36px;background:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.ch-info strong{display:block;font-size:12px;font-weight:700;color:var(--white);letter-spacing:0.5px;}
+.ch-info span{font-size:9px;color:var(--gray);display:flex;align-items:center;gap:5px;margin-top:1px;}
+.ch-dot{width:5px;height:5px;background:var(--green);border-radius:50%;}
+.ch-cls{background:none;border:none;color:var(--gray);font-size:18px;cursor:pointer;transition:color 0.3s;}
+.ch-cls:hover{color:var(--white);}
+.chat-msgs{flex:1;max-height:300px;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:11px;scroll-behavior:smooth;}
+.chat-msgs::-webkit-scrollbar{width:2px;}
+.chat-msgs::-webkit-scrollbar-thumb{background:var(--border);}
+.msg{max-width:88%;padding:10px 14px;font-size:11px;line-height:1.7;font-weight:300;}
+.msg.bot{background:var(--black);border:1px solid var(--border);color:var(--white);align-self:flex-start;border-radius:0 10px 10px 10px;}
+.msg.user{background:var(--white);color:var(--black);align-self:flex-end;border-radius:10px 10px 0 10px;font-weight:500;}
+.msg.typing{display:flex;gap:5px;align-items:center;padding:12px 16px;}
+.dt{width:6px;height:6px;background:var(--gray);border-radius:50%;animation:td 1.2s infinite;}
+.dt:nth-child(2){animation-delay:0.2s;}
+.dt:nth-child(3){animation-delay:0.4s;}
+@keyframes td{0%,100%{transform:translateY(0);opacity:0.3;}50%{transform:translateY(-4px);opacity:1;}}
+.chat-opts{padding:10px 18px 14px;display:flex;flex-wrap:wrap;gap:6px;}
+.c-opt{background:var(--black);border:1px solid var(--border);color:var(--white);padding:6px 12px;font-size:9px;font-weight:600;cursor:pointer;transition:all 0.25s;font-family:'Montserrat',sans-serif;letter-spacing:0.5px;}
+.c-opt:hover{background:var(--white);color:var(--black);border-color:var(--white);}
+.chat-inp-row{border-top:1px solid var(--border);display:flex;}
+.chat-inp{flex:1;background:transparent;border:none;color:var(--white);padding:13px 16px;font-size:11px;font-family:'Montserrat',sans-serif;outline:none;font-weight:300;}
+.chat-inp::placeholder{color:var(--gray2);}
+.chat-send{background:var(--white);border:none;color:var(--black);padding:13px 18px;font-size:13px;cursor:pointer;transition:background 0.3s;font-weight:700;}
+.chat-send:hover{background:var(--white2);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1050px){
+  .svc-grid,.prod-grid,.wd-grid{grid-template-columns:1fr 1fr;}
+  .svc-c:nth-child(3n){border-right:1px solid var(--border);}
+  .svc-c:nth-child(2n){border-right:none;}
+  .prod-c:nth-child(3n){border-right:1px solid var(--border);}
+  .prod-c:nth-child(2n){border-right:none;}
+  .ft-top{grid-template-columns:1fr 1fr;}
+  .about-inner,.disc-inner,.contact-inner{grid-template-columns:1fr;}
+  .about-img-wrap{display:none;}
+}
+@media(max-width:700px){
+  .nl{display:none;}
+  .hbg{display:block;}
+  .svc-grid,.prod-grid,.wd-grid,.cv-grid,.disc-tiers{grid-template-columns:1fr;}
+  .svc-c,.prod-c{border-right:none!important;}
+  h1.hh{font-size:clamp(52px,15vw,85px);}
+  .hero-stats{gap:28px;}
+  .sv{font-size:44px;}
+  .hero-btns{flex-direction:column;}
+  .sec{padding:80px 4%;}
+  .ft-top{grid-template-columns:1fr;}
+  .modal{padding:40px 28px;}
+  .chat-win{width:calc(100vw - 32px);left:16px;}
+  .f-row{grid-template-columns:1fr;}
+  .booking-inner{flex-direction:column;}
+  .custom-strip{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-line"></div>
+  <div class="ld-logo">RevForge</div>
+  <div class="ld-sub">AI-Powered B2B Revenue Agency</div>
+  <div class="ld-bar-wrap"><div class="ld-bar-fill"></div></div>
+  <div class="ld-num" id="ldN">0%</div>
+</div>
+
+<!-- CURSOR -->
+<div class="cr" id="cr"></div>
+<div class="cr-ring" id="crR"></div>
+<div id="prog"></div>
+<div class="toast" id="toast"></div>
+
+<!-- CHATBOT -->
+<button class="chat-fab" id="chatFab" onclick="toggleChat()">💬<div class="chat-badge" id="chatBadge">1</div></button>
+<div class="chat-win" id="chatWin">
+  <div class="chat-head">
+    <div class="ch-l"><div class="ch-av">🤖</div><div class="ch-info"><strong>RevForge Assistant</strong><span><div class="ch-dot"></div>Online</span></div></div>
+    <button class="ch-cls" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-msgs" id="chatMsgs"></div>
+  <div class="chat-opts" id="chatOpts"></div>
+  <div class="chat-inp-row">
+    <input class="chat-inp" id="chatInp" placeholder="Ask me anything..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button class="chat-send" onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-ov" id="loginModal">
+  <div class="modal">
+    <button class="mcls" onclick="closeModal()">✕</button>
+    <div class="m-logo">RevForge Global</div>
+    <div class="mstep on" id="ms1">
+      <h3 class="m-title">Client Portal</h3>
+      <p class="m-sub">Enter your email to receive a secure OTP. Clients unlock exclusive discounts and priority service.</p>
+      <label class="m-lbl">Email Address</label>
+      <input class="m-inp" id="memail" type="email" placeholder="you@company.com">
+      <button class="m-btn" onclick="sendOTP()">Send OTP Code →</button>
+      <p class="m-note">New here? <a onclick="closeModal()">Contact us</a> to get started.</p>
+    </div>
+    <div class="mstep" id="ms2">
+      <h3 class="m-title">Enter OTP Code</h3>
+      <p class="m-sub" id="otpNote">Enter the 6-digit code sent to your email.</p>
+      <div class="otp-row" id="otpRow"></div>
+      <button class="m-btn" onclick="verifyOTP()">Verify & Login →</button>
+      <div style="display:flex;justify-content:space-between;margin-top:6px;"><button class="m-back" onclick="backStep()">← Back</button><span class="m-note"><a onclick="resendOTP()">Resend code</a></span></div>
+    </div>
+    <div class="mstep" id="ms3">
+      <div class="m-badge"><div class="m-badge-i">⭐</div><div class="m-badge-t"><strong id="mWelcome">Welcome!</strong><span>Client Member — Discounts Unlocked</span></div></div>
+      <h3 class="m-title">Access Granted</h3>
+      <p class="m-sub">Your exclusive member discounts are now active across all services and products.</p>
+      <div class="disc-tiers" style="margin-bottom:24px;">
+        <div class="dtier"><div class="dp">10%</div><div class="dn">New</div></div>
+        <div class="dtier"><div class="dp">15%</div><div class="dn">Regular</div></div>
+        <div class="dtier"><div class="dp">25%</div><div class="dn">VIP</div></div>
+      </div>
+      <button class="m-btn" onclick="closeModal()">Start Exploring →</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo"><div class="logo-status"></div>Rev<em>Forge</em></a>
+  <div class="nl">
+    <a href="#services">Services</a>
+    <a href="#web-design">Web Design</a>
+    <a href="#cv">CV Writing</a>
+    <a href="#products">Products</a>
+    <a href="#discount">Discounts</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nr">
+    <button class="n-login" id="loginBtn" onclick="openModal()">Client Login</button>
+    <a href="#contact" class="n-cta">Get Started</a>
+    <button class="hbg" onclick="toggleMob()">☰</button>
+  </div>
+</nav>
+
+<!-- MOB MENU -->
+<div class="mob" id="mobMenu">
+  <a href="#services" onclick="toggleMob()">Services</a>
+  <a href="#web-design" onclick="toggleMob()">Web Design</a>
+  <a href="#cv" onclick="toggleMob()">CV Writing</a>
+  <a href="#products" onclick="toggleMob()">Products</a>
+  <a href="#discount" onclick="toggleMob()">Discounts</a>
+  <a href="#contact" onclick="toggleMob()">Contact</a>
+  <button onclick="openModal();toggleMob()">⭐ Client Login</button>
+  <a href="https://wa.me/8801350058446" target="_blank">💬 WhatsApp</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ov"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-vline"></div>
+  <div class="hero-c">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span>Globally Active — US · UK · UAE · EMEA · BD</span>
+      <div class="hero-eyebrow-dot"></div>
+    </div>
+    <h1 class="hh"><strong>Revenue.</strong><em>Reimagined.</em><span class="out">Globally.</span></h1>
+    <p class="hero-desc">AI-powered B2B revenue agency. Stunning websites, winning CVs, powerful AI tools, and qualified sales meetings — all under one roof.</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-w">Explore Services →</a>
+      <a href="https://wa.me/8801350058446" target="_blank" class="btn-bdr">💬 WhatsApp Us</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="sv" data-c="500">0</div><div class="sl">Clients Served</div></div>
+      <div><div class="sv" data-c="20">0</div><div class="sl">Countries</div></div>
+      <div><div class="sv" data-c="7">0</div><div class="sl">Years Experience</div></div>
+      <div><div class="sv" data-c="6">0</div><div class="sl">AI Products</div></div>
+    </div>
+  </div>
+  <div class="hero-index">revforgeglobal.com — 2025</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq">
+  <div class="mq-t">
+    <span>Web Design</span><span>CV Writing</span><span>AI Tools</span><span>Lead Generation</span><span>Custom Software</span><span>Revenue Strategy</span><span>LinkedIn Automation</span><span>B2B Sales</span>
+    <span>Web Design</span><span>CV Writing</span><span>AI Tools</span><span>Lead Generation</span><span>Custom Software</span><span>Revenue Strategy</span><span>LinkedIn Automation</span><span>B2B Sales</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="about-wrap">
+  <div class="about-inner">
+    <div class="about-img-wrap rvl">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=85&fit=crop&crop=faces" alt="Founder" loading="lazy">
+      <div class="about-img-ov"></div>
+      <div class="about-caption"><p>Rabiul Hasan — Founder, RevForge Global · Senior SDR · ACCA</p></div>
+    </div>
+    <div class="rvr">
+      <div class="slbl">Who We Are</div>
+      <div class="about-t">
+        <h2>Built by a <em>7-Year</em> Senior SDR.</h2>
+        <p>RevForge Global is founded by a Senior Sales Development Representative with 7+ years across US, UK, and UAE markets — combined with an ACCA qualification and deep AI automation expertise.</p>
+        <p>We don't just build websites or write CVs. We understand what drives revenue, what converts prospects, and what makes businesses grow globally. That's the RevForge difference.</p>
+        <div class="about-nums rv">
+          <div><div class="an-val" data-c="500">0</div><div class="an-lbl">Clients Served</div></div>
+          <div><div class="an-val" data-c="20">0</div><div class="an-lbl">Countries</div></div>
+          <div><div class="an-val" data-c="7">0</div><div class="an-lbl">Years Experience</div></div>
+          <div><div class="an-val" data-c="99">0</div><div class="an-lbl">Countries Covered</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="sec" id="services" style="background:var(--black);">
+  <div class="slbl">What We Offer</div>
+  <h2 class="sh"><strong>Core</strong> <em>Services</em></h2>
+  <p class="ssub">Six powerful service lines to help your business grow — from first impression to closed deal.</p>
+  <div class="svc-grid rv">
+    <div class="svc-c">
+      <div class="svc-n">01 / 06</div><span class="svc-ico">🌐</span>
+      <h3>Web Design Studio</h3>
+      <p class="svc-c-p">Stunning, SEO-optimized business websites delivered in 7 days. Mobile-first, conversion-focused, built for global markets.</p>
+      <div class="svc-tags"><span class="svc-tag">7-Day Delivery</span><span class="svc-tag">SEO Ready</span><span class="svc-tag">Mobile First</span></div>
+      <a href="#web-design" class="svc-lnk">View Packages →</a>
+    </div>
+    <div class="svc-c">
+      <div class="svc-n">02 / 06</div><span class="svc-ico">📄</span>
+      <h3>CV & Resume Writing</h3>
+      <p class="svc-c-p">ATS-friendly, recruiter-approved CVs for international and local markets. Professional design that gets you hired faster.</p>
+      <div class="svc-tags"><span class="svc-tag">ATS Friendly</span><span class="svc-tag">International</span><span class="svc-tag">48hr Delivery</span></div>
+      <a href="#cv" class="svc-lnk">See CV Packages →</a>
+    </div>
+    <div class="svc-c">
+      <div class="svc-n">03 / 06</div><span class="svc-ico">🤖</span>
+      <h3>AI Tools & Products</h3>
+      <p class="svc-c-p">Powerful AI-driven software for sales teams, SDRs, and automation engineers. Built to save time and close more deals.</p>
+      <div class="svc-tags"><span class="svc-tag">AI Powered</span><span class="svc-tag">Automation</span><span class="svc-tag">Sales Tools</span></div>
+      <a href="#products" class="svc-lnk">Browse Products →</a>
+    </div>
+    <div class="svc-c">
+      <div class="svc-n">04 / 06</div><span class="svc-ico">📈</span>
+      <h3>B2B Lead Generation</h3>
+      <p class="svc-c-p">Qualified sales meetings booked to your calendar. Outbound SDR campaigns across US, UK, UAE markets with proven playbooks.</p>
+      <div class="svc-tags"><span class="svc-tag">Qualified Leads</span><span class="svc-tag">SDR Campaigns</span><span class="svc-tag">Global</span></div>
+      <a href="#contact" class="svc-lnk">Get Meetings →</a>
+    </div>
+    <div class="svc-c">
+      <div class="svc-n">05 / 06</div><span class="svc-ico">⚙️</span>
+      <h3>Custom Software</h3>
+      <p class="svc-c-p">We build any type of custom software at reasonable prices — CRMs, bots, dashboards, APIs, automation systems and more.</p>
+      <div class="svc-tags"><span class="svc-tag">Custom Built</span><span class="svc-tag">Reasonable Price</span><span class="svc-tag">Any Platform</span></div>
+      <a href="#contact" class="svc-lnk">Discuss Project →</a>
+    </div>
+    <div class="svc-c">
+      <div class="svc-n">06 / 06</div><span class="svc-ico">🎯</span>
+      <h3>Revenue Strategy</h3>
+      <p class="svc-c-p">End-to-end consulting on outbound sales, CRM setup, pipeline optimization, and AI automation for revenue teams.</p>
+      <div class="svc-tags"><span class="svc-tag">Consulting</span><span class="svc-tag">CRM Setup</span><span class="svc-tag">Pipeline Ops</span></div>
+      <a href="#contact" class="svc-lnk">Book Strategy Call →</a>
+    </div>
+  </div>
+</section>
+
+<!-- WEB DESIGN -->
+<section class="sec" style="background:var(--black2);" id="web-design">
+  <div class="slbl">Web Design Studio</div>
+  <h2 class="sh"><strong>Website</strong> <em>Packages</em></h2>
+  <p class="ssub">Professional websites delivered in 7 days. SEO-optimized, mobile-first, built to convert.</p>
+  <div class="tog-wrap rv">
+    <span class="tog-lbl on" id="wLblBD">🇧🇩 Bangladesh (BDT)</span>
+    <div class="tog on" id="wTog" onclick="togglePricing()"><div class="tog-b"></div></div>
+    <span class="tog-lbl" id="wLblI">🌍 International (USD)</span>
+  </div>
+  <div class="wd-grid rv">
+    <div class="wd-c">
+      <div class="wd-img"><img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=600&q=80&fit=crop" alt="" loading="lazy"><div class="wd-img-ov"></div><div class="wd-pbadge"><span class="wd-p-bdt">৳8,000</span><span class="wd-p-usd">$1,500</span></div></div>
+      <div class="wd-body"><h3>🏢 Business / Corporate</h3><p>Clean professional websites with trust-building design and clear service showcasing.</p><ul class="wd-feats"><li>Up to 5 pages</li><li>SEO setup included</li><li>Contact form</li><li>Mobile responsive</li></ul></div>
+      <a href="https://wa.me/8801350058446?text=Hi! I want a Business website." target="_blank" class="wd-btn">Order Now →</a>
+    </div>
+    <div class="wd-c">
+      <div class="wd-img"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80&fit=crop" alt="" loading="lazy"><div class="wd-img-ov"></div><div class="wd-pbadge"><span class="wd-p-bdt">৳18,000</span><span class="wd-p-usd">$3,500</span></div></div>
+      <div class="wd-body"><h3>🛒 E-Commerce Store</h3><p>Full online store with product catalog, cart, and payment integration. Ready to sell day one.</p><ul class="wd-feats"><li>Product catalog</li><li>Payment gateway</li><li>Inventory management</li><li>Mobile optimized</li></ul></div>
+      <a href="https://wa.me/8801350058446?text=Hi! I want an E-Commerce store." target="_blank" class="wd-btn">Order Now →</a>
+    </div>
+    <div class="wd-c">
+      <div class="wd-img"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600&q=80&fit=crop" alt="" loading="lazy"><div class="wd-img-ov"></div><div class="wd-pbadge"><span class="wd-p-bdt">৳6,000</span><span class="wd-p-usd">$800</span></div></div>
+      <div class="wd-body"><h3>💼 Portfolio / Freelancer</h3><p>Stunning personal portfolio to showcase your work and attract global clients.</p><ul class="wd-feats"><li>Portfolio gallery</li><li>About & contact</li><li>Blog ready</li><li>Fast loading</li></ul></div>
+      <a href="https://wa.me/8801350058446?text=Hi! I want a Portfolio website." target="_blank" class="wd-btn">Order Now →</a>
+    </div>
+    <div class="wd-c">
+      <div class="wd-img"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80&fit=crop" alt="" loading="lazy"><div class="wd-img-ov"></div><div class="wd-pbadge"><span class="wd-p-bdt">৳12,000</span><span class="wd-p-usd">$2,000</span></div></div>
+      <div class="wd-body"><h3>🍽️ Restaurant / Food</h3><p>Beautiful food business websites with menu, reservation system, and delivery integration.</p><ul class="wd-feats"><li>Digital menu</li><li>Reservation system</li><li>Location map</li><li>Photo gallery</li></ul></div>
+      <a href="https://wa.me/8801350058446?text=Hi! I want a Restaurant website." target="_blank" class="wd-btn">Order Now →</a>
+    </div>
+    <div class="wd-c">
+      <div class="wd-img"><img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=600&q=80&fit=crop" alt="" loading="lazy"><div class="wd-img-ov"></div><div class="wd-pbadge"><span class="wd-p-bdt">৳13,000</span><span class="wd-p-usd">$3,000</span></div></div>
+      <div class="wd-body"><h3>🏥 Healthcare / Clinic</h3><p>Professional medical websites with appointment booking and patient-first design.</p><ul class="wd-feats"><li>Appointment booking</li><li>Doctor profiles</li><li>Services listing</li><li>Trust signals</li></ul></div>
+      <a href="https://wa.me/8801350058446?text=Hi! I want a Healthcare website." target="_blank" class="wd-btn">Order Now →</a>
+    </div>
+    <div class="wd-c">
+      <div class="wd-img"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&q=80&fit=crop" alt="" loading="lazy"><div class="wd-img-ov"></div><div class="wd-pbadge"><span class="wd-p-bdt">৳22,000</span><span class="wd-p-usd">$5,000</span></div></div>
+      <div class="wd-body"><h3>🚀 SaaS / Tech Startup</h3><p>High-converting startup landing pages with feature showcases and signup flows.</p><ul class="wd-feats"><li>Landing page</li><li>Pricing section</li><li>Demo integration</li><li>Analytics ready</li></ul></div>
+      <a href="https://wa.me/8801350058446?text=Hi! I want a SaaS website." target="_blank" class="wd-btn">Order Now →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CV -->
+<section class="sec" style="background:var(--black);" id="cv">
+  <div class="slbl">Career Services</div>
+  <h2 class="sh"><strong>CV</strong> <em>Writing</em></h2>
+  <p class="ssub">Recruiter-approved CVs that open doors — local or international. ATS-optimized, beautifully designed, delivered fast.</p>
+  <div class="tog-wrap rv">
+    <span class="tog-lbl on" id="cLblBD">🇧🇩 Bangladesh (BDT)</span>
+    <div class="tog on" id="cTog" onclick="togglePricing()"><div class="tog-b"></div></div>
+    <span class="tog-lbl" id="cLblI">🌍 International (USD)</span>
+  </div>
+  <div class="cv-grid rv">
+    <div class="cv-c">
+      <div class="cv-img"><img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=600&q=80&fit=crop" alt="" loading="lazy"><div class="cv-img-ov"></div></div>
+      <div class="cv-body">
+        <span class="cv-badge">🌍 International Market</span>
+        <h3>Global CV Package</h3>
+        <p>Tailored for US, UK, UAE, Canada & Europe. ATS-optimized and keyword-rich for international applicant tracking systems.</p>
+        <ul class="cv-list"><li>ATS-optimized for international systems</li><li>Professional CV + Cover Letter</li><li>LinkedIn profile optimization</li><li>Target country/industry tailoring</li><li>2 rounds of revisions</li><li>Delivered in 48–72 hours</li></ul>
+        <div class="cv-price-row p-bd"><div class="cv-p">৳2,800</div></div>
+        <div class="cv-price-row p-intl"><div class="cv-p">$150</div><div class="cv-p-sub">USD</div></div>
+        <a href="https://wa.me/8801350058446?text=Hi! I want the Global CV Package." target="_blank" class="btn-w" style="font-size:8px;padding:13px 24px;">Order Now →</a>
+      </div>
+    </div>
+    <div class="cv-c">
+      <div class="cv-img"><img src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=600&q=80&fit=crop" alt="" loading="lazy"><div class="cv-img-ov"></div></div>
+      <div class="cv-body">
+        <span class="cv-badge">🇧🇩 Local Market</span>
+        <h3>Bangladesh CV Package</h3>
+        <p>Crafted for the Bangladeshi job market. Clean professional design matching what local HR managers expect.</p>
+        <ul class="cv-list"><li>CV tailored for local market</li><li>Clean modern design layout</li><li>Industry-specific keywords</li><li>Cover letter included</li><li>2 rounds of revisions</li><li>Delivered in 24–48 hours</li></ul>
+        <div class="cv-price-row p-bd"><div class="cv-p">৳1,200</div></div>
+        <div class="cv-price-row p-intl"><div class="cv-p">$40</div><div class="cv-p-sub">USD</div></div>
+        <a href="https://wa.me/8801350058446?text=Hi! I want the Bangladesh CV Package." target="_blank" class="btn-w" style="font-size:8px;padding:13px 24px;">Order Now →</a>
+      </div>
+    </div>
+    <div class="cv-c">
+      <div class="cv-img"><img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=600&q=80&fit=crop" alt="" loading="lazy"><div class="cv-img-ov"></div></div>
+      <div class="cv-body">
+        <span class="cv-badge">🎨 Design Only</span>
+        <h3>CV Design & Redesign</h3>
+        <p>Already have your content? We design it into a stunning visual layout that stands out from the pile.</p>
+        <ul class="cv-list"><li>Premium visual CV design</li><li>Modern recruiter-friendly template</li><li>Editable Word + PDF format</li><li>Color scheme of your choice</li><li>1 round of revision</li><li>Delivered in 24 hours</li></ul>
+        <div class="cv-price-row p-bd"><div class="cv-p">৳900</div></div>
+        <div class="cv-price-row p-intl"><div class="cv-p">$80</div><div class="cv-p-sub">USD</div></div>
+        <a href="https://wa.me/8801350058446?text=Hi! I want CV Design service." target="_blank" class="btn-w" style="font-size:8px;padding:13px 24px;">Order Now →</a>
+      </div>
+    </div>
+    <div class="cv-c">
+      <div class="cv-img"><img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&q=80&fit=crop" alt="" loading="lazy"><div class="cv-img-ov"></div></div>
+      <div class="cv-body">
+        <span class="cv-badge">⭐ Premium Bundle</span>
+        <h3>Full Career Bundle</h3>
+        <p>The complete career package — international CV, cover letter, LinkedIn makeover, and personal branding strategy.</p>
+        <ul class="cv-list"><li>International-grade ATS CV</li><li>Tailored cover letter</li><li>LinkedIn profile full makeover</li><li>Personal branding strategy</li><li>Unlimited revisions (7 days)</li><li>Priority 48-hour delivery</li></ul>
+        <div class="cv-price-row p-bd"><div class="cv-p">৳5,000</div></div>
+        <div class="cv-price-row p-intl"><div class="cv-p">$350</div><div class="cv-p-sub">USD</div></div>
+        <a href="https://wa.me/8801350058446?text=Hi! I want the Full Career Bundle." target="_blank" class="btn-w" style="font-size:8px;padding:13px 24px;">Order Now →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="sec" style="background:var(--black2);" id="products">
+  <div class="slbl">RevForge Store</div>
+  <h2 class="sh"><strong>AI</strong> <em>Products</em></h2>
+  <p class="ssub">Six powerful tools built for sales professionals, SDRs, developers, and automation engineers.</p>
+  <div class="prod-grid rv">
+    <div class="prod-c"><div class="prod-n">01</div><span class="prod-ico">💻</span><h3>RevForge IDE 15</h3><p>A powerful Python IDE built for automation engineers. Smart autocomplete and built-in automation libraries.</p><div class="prod-tag">Developer Tool</div><br><a href="https://mdrabiul.gumroad.com/l/uzrjim" target="_blank" class="prod-lnk">Get on Gumroad →</a></div>
+    <div class="prod-c"><div class="prod-n">02</div><span class="prod-ico">🤖</span><h3>Goliath Lead Bot Pro</h3><p>Automated B2B lead scraping bot. Qualifies and delivers targeted leads across 99+ countries to your CRM.</p><div class="prod-tag">Lead Generation</div><br><a href="https://mdrabiul.gumroad.com/l/uzrjim" target="_blank" class="prod-lnk">Get on Gumroad →</a></div>
+    <div class="prod-c"><div class="prod-n">03</div><span class="prod-ico">🔗</span><h3>LinkedIn Automation Tool</h3><p>Automate LinkedIn outreach, connection requests, and follow-ups. Scale your pipeline without manual effort.</p><div class="prod-tag">LinkedIn Tool</div><br><a href="https://mdrabiul.gumroad.com/l/uzrjim" target="_blank" class="prod-lnk">Get on Gumroad →</a></div>
+    <div class="prod-c"><div class="prod-n">04</div><span class="prod-ico">📊</span><h3>Agency Dashboard</h3><p>All-in-one agency management. Track clients, pipelines, campaigns, and revenue metrics in one interface.</p><div class="prod-tag">Agency Tool</div><br><a href="https://mdrabiul.gumroad.com/l/uzrjim" target="_blank" class="prod-lnk">Get on Gumroad →</a></div>
+    <div class="prod-c"><div class="prod-n">05</div><span class="prod-ico">📈</span><h3>Revenue Forecasting Tool</h3><p>AI-driven revenue forecasting. Predict pipeline performance and monthly revenue with data-backed accuracy.</p><div class="prod-tag">Sales Intelligence</div><br><a href="https://mdrabiul.gumroad.com/l/uzrjim" target="_blank" class="prod-lnk">Get on Gumroad →</a></div>
+    <div class="prod-c"><div class="prod-n">06</div><span class="prod-ico">🧠</span><h3>RevForge AI Agent</h3><p>Your autonomous AI sales agent. Handles outreach, follow-ups, objections, and meeting booking automatically.</p><div class="prod-tag">AI Agent</div><br><a href="https://mdrabiul.gumroad.com/l/uzrjim" target="_blank" class="prod-lnk">Get on Gumroad →</a></div>
+  </div>
+  <div class="custom-strip rv">
+    <div><h3>Need <em>Custom</em> Software?</h3><p>We build any type of custom software at reasonable prices — CRMs, bots, dashboards, APIs, and automation systems. Just tell us what you need.</p></div>
+    <a href="https://wa.me/8801350058446?text=Hi! I need custom software built." target="_blank" class="btn-w">Discuss Project →</a>
+  </div>
+</section>
+
+<!-- DISCOUNT -->
+<div class="disc-sec" id="discount">
+  <div class="disc-inner">
+    <div class="rvl">
+      <div class="slbl">Client Loyalty</div>
+      <div class="disc-text">
+        <h2>Exclusive <em>Discounts</em> for Regulars</h2>
+        <p>At RevForge Global, we reward loyalty. The more you work with us, the more you save. Enter your client code below to unlock your exclusive discount tier.</p>
+        <ul class="disc-perks"><li>New clients — 10% off first order</li><li>Regular clients (3+ orders) — 15% off all services</li><li>VIP clients (10+ orders) — 25% off everything</li><li>Applies to all services and products</li></ul>
+        <p style="font-size:10px;color:var(--gray2);">No code? <a href="https://wa.me/8801350058446?text=Hi! I want my discount code." target="_blank" style="color:var(--white);text-decoration:none;">WhatsApp us</a> to get yours.</p>
+      </div>
+    </div>
+    <div class="rvr">
+      <div class="disc-box">
+        <h3>Unlock Your Discount</h3>
+        <p>Enter your RevForge client code to see your exclusive rate and save on your next order.</p>
+        <div class="disc-inp-row"><input class="disc-inp" id="discCode" placeholder="RF-XXXXX" maxlength="10"><button class="disc-btn" onclick="checkDiscount()">Apply</button></div>
+        <div class="disc-res" id="discRes"></div>
+        <div class="disc-tiers"><div class="dtier"><div class="dp">10%</div><div class="dn">New Client</div></div><div class="dtier"><div class="dp">15%</div><div class="dn">Regular</div></div><div class="dtier"><div class="dp">25%</div><div class="dn">VIP</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING -->
+<section class="sec rv" style="background:var(--black);border-top:1px solid var(--border);">
+  <div class="booking-inner">
+    <div>
+      <div class="slbl">Book a Call</div>
+      <h2>Schedule Your <em>Free</em> Consultation</h2>
+      <p>Book a free 30-minute strategy call. We'll discuss your project and how RevForge Global can help you grow — zero pressure, zero obligation.</p>
+    </div>
+    <a href="http://calendar.google.com/calendar/u/0/r" target="_blank" class="btn-w">📅 Book on Google Calendar →</a>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<section class="sec" style="background:var(--black2);text-align:center;border-top:1px solid var(--border);" id="follow">
+  <div class="slbl" style="justify-content:center;">Stay Connected</div>
+  <h2 class="sh" style="text-align:center;"><strong>Follow</strong> · Join · <em>Grow</em></h2>
+  <p style="font-size:12px;color:var(--gray);max-width:440px;margin:0 auto;line-height:2;font-weight:300;">Stay connected for daily sales tips, AI tool updates, and exclusive offers.</p>
+  <div class="soc-grid rv">
+    <a href="https://www.linkedin.com/in/rabiul-hasan-7480303b8" target="_blank" class="soc-c"><span class="si">💼</span><span>LinkedIn</span></a>
+    <a href="https://www.facebook.com/profile.php?id=61589468138216" target="_blank" class="soc-c"><span class="si">📘</span><span>Facebook</span></a>
+    <a href="https://x.com/Rabiulbhk32" target="_blank" class="soc-c"><span class="si">🐦</span><span>Twitter / X</span></a>
+    <a href="https://www.youtube.com/@RevForgeGlobal" target="_blank" class="soc-c"><span class="si">▶️</span><span>YouTube</span></a>
+    <a href="https://wa.me/8801350058446" target="_blank" class="soc-c"><span class="si">💬</span><span>WhatsApp</span></a>
+    <a href="https://mdrabiul.gumroad.com/l/uzrjim" target="_blank" class="soc-c"><span class="si">🛍️</span><span>Gumroad</span></a>
+  </div>
+  <div class="soc-cta rv">
+    <a href="#services" class="btn-w">Take Our Services →</a>
+    <a href="https://mdrabiul.gumroad.com/l/uzrjim" target="_blank" class="btn-bdr">Buy Our Products →</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" style="background:var(--black);border-top:1px solid var(--border);" id="contact">
+  <div class="contact-inner">
+    <div class="rvl">
+      <div class="slbl">Get In Touch</div>
+      <div class="c-info">
+        <h2>Get Your <em>Free</em> Quote</h2>
+        <p>Fill the form and we'll WhatsApp you within 1 hour with a custom quote. Zero spam, zero pressure — just real help.</p>
+        <div class="c-items">
+          <div class="c-item"><div class="c-icon">📧</div><a href="mailto:hellorabiulhasanworks@outlook.com">hellorabiulhasanworks@outlook.com</a></div>
+          <div class="c-item"><div class="c-icon">💬</div><a href="https://wa.me/8801350058446" target="_blank">WhatsApp — Reply within 1 hour</a></div>
+          <div class="c-item"><div class="c-icon">💼</div><a href="https://www.linkedin.com/in/rabiul-hasan-7480303b8" target="_blank">LinkedIn — Connect with Rabiul</a></div>
+          <div class="c-item"><div class="c-icon">📅</div><a href="http://calendar.google.com/calendar/u/0/r" target="_blank">Book a Free Strategy Call</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="c-form rvr">
+      <div class="f-row"><div class="f-g"><label class="f-lbl">Your Name</label><input class="f-i" id="fn" placeholder="John Smith"></div><div class="f-g"><label class="f-lbl">Email</label><input class="f-i" id="fe" type="email" placeholder="john@company.com"></div></div>
+      <div class="f-row"><div class="f-g"><label class="f-lbl">WhatsApp / Phone</label><input class="f-i" id="fp" placeholder="+1 234 567 890"></div><div class="f-g"><label class="f-lbl">Service Needed</label><select class="f-s" id="ft"><option>Web Design</option><option>CV Writing — International</option><option>CV Writing — Bangladesh</option><option>CV Design Only</option><option>Full Career Bundle</option><option>AI Products / Tools</option><option>Custom Software</option><option>B2B Lead Generation</option><option>Revenue Strategy</option><option>Other</option></select></div></div>
+      <div class="f-g"><label class="f-lbl">Tell Us About Your Project</label><textarea class="f-ta" id="fm" placeholder="Describe your project, goals, timeline, budget..."></textarea></div>
+      <div class="f-ok" id="fOk">Message sent. We'll WhatsApp you within 1 hour.</div>
+      <button class="f-sub" onclick="submitForm()">Send Message — Get Free Quote →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-top">
+    <div>
+      <div class="ft-logo">RevForge Global</div>
+      <p class="ft-desc">AI-Powered B2B Revenue Agency. Web Design · CV Writing · AI Tools · Custom Software. Serving US, UK, UAE & Global.</p>
+      <div class="ft-socs">
+        <a href="https://www.linkedin.com/in/rabiul-hasan-7480303b8" target="_blank" class="ft-soc">💼</a>
+        <a href="https://www.facebook.com/profile.php?id=61589468138216" target="_blank" class="ft-soc">📘</a>
+        <a href="https://x.com/Rabiulbhk32" target="_blank" class="ft-soc">🐦</a>
+        <a href="https://www.youtube.com/@RevForgeGlobal" target="_blank" class="ft-soc">▶️</a>
+        <a href="https://wa.me/8801350058446" target="_blank" class="ft-soc">💬</a>
+      </div>
+    </div>
+    <div class="ft-col"><h4>Services</h4><a href="#services">Web Design</a><a href="#cv">CV Writing</a><a href="#products">AI Products</a><a href="#services">Lead Generation</a><a href="#services">Custom Software</a></div>
+    <div class="ft-col"><h4>Products</h4><a href="https://mdrabiul.gumroad.com/l/uzrjim" target="_blank">RevForge IDE 15</a><a href="https://mdrabiul.gumroad.com/l/uzrjim" target="_blank">Goliath Lead Bot Pro</a><a href="https://mdrabiul.gumroad.com/l/uzrjim" target="_blank">LinkedIn Auto Tool</a><a href="https://mdrabiul.gumroad.com/l/uzrjim" target="_blank">Agency Dashboard</a><a href="https://mdrabiul.gumroad.com/l/uzrjim" target="_blank">RevForge AI Agent</a></div>
+    <div class="ft-col"><h4>Quick Links</h4><a href="mailto:hellorabiulhasanworks@outlook.com">Email Us</a><a href="https://wa.me/8801350058446" target="_blank">WhatsApp</a><a href="http://calendar.google.com/calendar/u/0/r" target="_blank">Book a Call</a><a href="#discount">Client Discounts</a><a onclick="openModal()" style="cursor:pointer;">Client Login</a></div>
+  </div>
+  <div class="ft-btm"><div class="ft-copy">© 2025 RevForge Global. All rights reserved.</div><div class="ft-made">revforgeglobal.com</div></div>
+</footer>
+
+<!-- STICKY -->
+<div class="sticky" id="sticky">
+  <div class="sticky-l">RevForge Global — <span>Websites · CVs · AI Tools · Custom Software</span></div>
+  <div class="sticky-r">
+    <a href="#contact" class="btn-w" style="font-size:8px;padding:9px 18px;">Get Quote</a>
+    <a href="https://wa.me/8801350058446" target="_blank" style="background:#25D366;color:#000;font-size:8px;padding:9px 18px;font-weight:800;letter-spacing:2px;text-transform:uppercase;text-decoration:none;">💬 WhatsApp</a>
+  </div>
+</div>
+
+<script>
+// LOADER
+let p=0;const ln=document.getElementById('ldN');
+const lt=setInterval(()=>{p=Math.min(p+(Math.random()*6+2),100);ln.textContent=Math.floor(p)+'%';if(p>=100){clearInterval(lt);setTimeout(()=>document.getElementById('loader').classList.add('done'),400);}},55);
+
+// CURSOR
+const cr=document.getElementById('cr'),crR=document.getElementById('crR');
+let mx=0,my=0,tx=0,ty=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cr.style.transform=`translate(${mx-2}px,${my-2}px)`;});
+(function loop(){tx+=(mx-tx)*0.1;ty+=(my-ty)*0.1;crR.style.transform=`translate(${tx-16}px,${ty-16}px)`;requestAnimationFrame(loop);})();
+document.querySelectorAll('a,button,.svc-c,.cv-c,.wd-c,.prod-c,.dtier,.c-opt').forEach(el=>{
+  el.addEventListener('mouseenter',()=>crR.classList.add('big'));
+  el.addEventListener('mouseleave',()=>crR.classList.remove('big'));
+});
+
+// SCROLL
+window.addEventListener('scroll',()=>{
+  document.getElementById('prog').style.width=(scrollY/(document.body.scrollHeight-innerHeight)*100)+'%';
+  document.getElementById('nav').classList.toggle('scrolled',scrollY>60);
+  document.getElementById('sticky').classList.toggle('show',scrollY>500);
+});
+
+// REVEAL
+const ro=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on');});},{threshold:0.07});
+document.querySelectorAll('.rv,.rvl,.rvr').forEach(el=>ro.observe(el));
+
+// COUNT UP
+const co=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting&&!x.target.dataset.done){x.target.dataset.done=1;const t=+x.target.dataset.c;let c=0;const ti=setInterval(()=>{c=Math.min(c+t/60,t);x.target.textContent=Math.floor(c)+(t>=10?'+':'');if(c>=t)clearInterval(ti);},22);}});},{threshold:0.5});
+document.querySelectorAll('[data-c]').forEach(el=>co.observe(el));
+
+// MOB
+function toggleMob(){document.getElementById('mobMenu').classList.toggle('open');}
+
+// PRICING TOGGLE
+let isIntl=false;
+function togglePricing(){
+  isIntl=!isIntl;
+  document.body.classList.toggle('intl',isIntl);
+  ['wTog','cTog'].forEach(id=>{const t=document.getElementById(id);t.classList.toggle('intl',isIntl);t.classList.toggle('on',!isIntl);});
+  document.getElementById('wLblBD').classList.toggle('on',!isIntl);
+  document.getElementById('wLblI').classList.toggle('on',isIntl);
+  document.getElementById('cLblBD').classList.toggle('on',!isIntl);
+  document.getElementById('cLblI').classList.toggle('on',isIntl);
+  showToast(isIntl?'🌍 International (USD) pricing active':'🇧🇩 Bangladesh (BDT) pricing active');
+}
+
+// LOGIN
+function openModal(){document.getElementById('loginModal').classList.add('open');}
+function closeModal(){document.getElementById('loginModal').classList.remove('open');document.querySelectorAll('.mstep').forEach((s,i)=>s.classList.toggle('on',i===0));document.getElementById('memail').value='';}
+document.getElementById('loginModal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal();});
+function sendOTP(){
+  const em=document.getElementById('memail').value.trim();
+  if(!em||!em.includes('@')){showToast('Please enter a valid email.');return;}
+  const row=document.getElementById('otpRow');row.innerHTML='';
+  for(let i=0;i<6;i++){const inp=document.createElement('input');inp.className='otp-c';inp.maxLength=1;inp.inputMode='numeric';inp.type='tel';inp.addEventListener('input',function(){if(this.value)row.children[i+1]?.focus();});inp.addEventListener('keydown',function(e){if(e.key==='Backspace'&&!this.value)row.children[i-1]?.focus();});row.appendChild(inp);}
+  document.getElementById('otpNote').textContent=`Code sent to ${em}. Demo: enter 1 2 3 4 5 6`;
+  document.getElementById('ms1').classList.remove('on');document.getElementById('ms2').classList.add('on');
+  showToast('OTP sent. Demo: enter 1 2 3 4 5 6');
+}
+function verifyOTP(){
+  const code=Array.from(document.querySelectorAll('.otp-c')).map(c=>c.value).join('');
+  if(code.length<6){showToast('Enter all 6 digits.');return;}
+  const em=document.getElementById('memail').value;
+  const name=em.split('@')[0];const n=name.charAt(0).toUpperCase()+name.slice(1);
+  document.getElementById('mWelcome').textContent='Welcome, '+n;
+  localStorage.setItem('rfClient',JSON.stringify({email:em,name:n}));
+  document.getElementById('loginBtn').textContent='⭐ '+n;
+  document.getElementById('ms2').classList.remove('on');document.getElementById('ms3').classList.add('on');
+  showToast('Login successful. Discounts unlocked.');
+}
+function backStep(){document.getElementById('ms2').classList.remove('on');document.getElementById('ms1').classList.add('on');}
+function resendOTP(){showToast('Code resent. Demo: 1 2 3 4 5 6');}
+
+// DISCOUNT
+const DC={'RF-NEW10':{p:10,m:'10% New Client discount unlocked.'},'RF-REG15':{p:15,m:'15% Regular Client discount unlocked.'},'RF-VIP25':{p:25,m:'25% VIP discount unlocked.'},'RF-DEMO':{p:10,m:'Demo code accepted. 10% discount applied.'}};
+function checkDiscount(){
+  const code=document.getElementById('discCode').value.trim().toUpperCase();
+  const r=document.getElementById('discRes');if(!code){showToast('Enter a code first.');return;}
+  const f=DC[code];r.style.display='block';
+  if(f){r.className='disc-res ok';r.textContent=f.m;localStorage.setItem('rfDisc',JSON.stringify({code,pct:f.p}));showToast(f.p+'% discount activated.');}
+  else{r.className='disc-res no';r.textContent='Invalid code. WhatsApp us to get yours.';}
+}
+
+// FORM
+function submitForm(){
+  const n=document.getElementById('fn').value.trim(),e=document.getElementById('fe').value.trim();
+  if(!n||!e){showToast('Name and email are required.');return;}
+  const p=document.getElementById('fp').value.trim(),t=document.getElementById('ft').value,m=document.getElementById('fm').value.trim();
+  const d=localStorage.getItem('rfDisc');const dt=d?`\nDiscount: ${JSON.parse(d).code} (${JSON.parse(d).pct}% off)`:'';
+  const msg=`Hi RevForge! 👋\nName: ${n}\nEmail: ${e}\nPhone: ${p||'N/A'}\nService: ${t}${dt}\nMessage: ${m||'No extra info'}`;
+  window.open(`https://wa.me/8801350058446?text=${encodeURIComponent(msg)}`,'_blank');
+  document.getElementById('fOk').style.display='block';showToast('Sent. Expect a WhatsApp reply within 1 hour.');
+}
+
+// TOAST
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),4200);}
+
+// CHATBOT
+const BR={
+  'web design':{r:'We build stunning websites in 7 days.\n\n🇧🇩 BD: ৳6,000 — ৳22,000\n🌍 International: $800 — $5,000\n\nAll packages include SEO, mobile-first design, and fast delivery.',o:['Get a quote','See packages','WhatsApp us']},
+  'cv':{r:'Professional CV service for local and international markets.\n\n🇧🇩 BD: ৳900 — ৳5,000\n🌍 International: $80 — $350\n\nAll CVs are ATS-optimized and recruiter-approved.',o:['Order CV now','See CV packages','WhatsApp us']},
+  'products':{r:'We have 6 powerful AI products:\n\n• RevForge IDE 15\n• Goliath Lead Bot Pro\n• LinkedIn Automation Tool\n• Agency Dashboard\n• Revenue Forecasting Tool\n• RevForge AI Agent\n\nAll available on Gumroad.',o:['Visit Gumroad','WhatsApp us']},
+  'pricing':{r:'We have two pricing tiers:\n\n🇧🇩 Bangladesh: affordable BDT pricing\n🌍 International: premium USD pricing\n\nUse the toggle on the website to switch between them.',o:['Web design pricing','CV pricing','WhatsApp us']},
+  'discount':{r:'We reward loyalty with exclusive discounts:\n\n• New clients: 10% off\n• Regular (3+ orders): 15% off\n• VIP (10+ orders): 25% off\n\nCodes: RF-NEW10, RF-REG15, RF-VIP25',o:['Apply discount code','WhatsApp us']},
+  'contact':{r:'Reach us through:\n\n💬 WhatsApp: wa.me/8801350058446\n📧 hellorabiulhasanworks@outlook.com\n💼 LinkedIn: Rabiul Hasan\n📅 Google Calendar — free strategy call',o:['WhatsApp now','Book a call']},
+  'custom':{r:'Yes, we build any custom software at reasonable prices.\n\nCRMs, automation bots, dashboards, APIs, and more. Just tell us what you need.',o:['Discuss my project','WhatsApp us']},
+  'default':{r:'Hi, welcome to RevForge Global.\n\nHow can I help you today?',o:['Web Design','CV Writing','AI Products','Pricing','Discounts','Contact Us']}
+};
+const AM={'Get a quote':'contact','See packages':'web design','WhatsApp us':'wa','Order CV now':'wa','See CV packages':'cv','Visit Gumroad':'gr','Web design pricing':'web design','CV pricing':'cv','Apply discount code':'discount','WhatsApp now':'wa','Book a call':'cal','Discuss my project':'wa','Web Design':'web design','CV Writing':'cv','AI Products':'products','Pricing':'pricing','Discounts':'discount','Contact Us':'contact'};
+let chatOpen=false;
+function toggleChat(){
+  chatOpen=!chatOpen;
+  document.getElementById('chatWin').classList.toggle('open',chatOpen);
+  document.getElementById('chatBadge').style.display='none';
+  if(chatOpen&&!document.getElementById('chatMsgs').children.length){
+    setTimeout(()=>addMsg('bot','Welcome to RevForge Global.\n\nHow can I assist you today?'),400);
+    setTimeout(()=>showOpts(BR.default.o),1100);
+  }
+}
+function addMsg(type,text){
+  const msgs=document.getElementById('chatMsgs');
+  const d=document.createElement('div');d.className='msg '+type;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+}
+function showOpts(opts){
+  const oc=document.getElementById('chatOpts');oc.innerHTML='';
+  opts.forEach(o=>{const b=document.createElement('button');b.className='c-opt';b.textContent=o;b.onclick=()=>handleOpt(o);oc.appendChild(b);});
+}
+function typing(){const msgs=document.getElementById('chatMsgs');const d=document.createElement('div');d.className='msg bot typing';d.id='typing';d.innerHTML='<div class="dt"></div><div class="dt"></div><div class="dt"></div>';msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
+function rmTyping(){document.getElementById('typing')?.remove();}
+function handleOpt(opt){
+  document.getElementById('chatOpts').innerHTML='';addMsg('user',opt);
+  const k=AM[opt];
+  if(k==='wa'){setTimeout(()=>{addMsg('bot','Redirecting to WhatsApp...');window.open('https://wa.me/8801350058446?text=Hi! I need help with RevForge services.','_blank');setTimeout(()=>showOpts(['Web Design','CV Writing','Pricing','Contact Us']),700);},400);return;}
+  if(k==='gr'){setTimeout(()=>{addMsg('bot','Opening Gumroad store...');window.open('https://mdrabiul.gumroad.com/l/uzrjim','_blank');setTimeout(()=>showOpts(['Web Design','CV Writing','Pricing']),700);},400);return;}
+  if(k==='cal'){setTimeout(()=>{addMsg('bot','Opening Google Calendar...');window.open('http://calendar.google.com/calendar/u/0/r','_blank');setTimeout(()=>showOpts(['Web Design','CV Writing','Pricing']),700);},400);return;}
+  const r=BR[k]||BR.default;typing();setTimeout(()=>{rmTyping();addMsg('bot',r.r);setTimeout(()=>showOpts(r.o),300);},800);
+}
+function sendChat(){
+  const inp=document.getElementById('chatInp');const text=inp.value.trim();if(!text)return;
+  addMsg('user',text);inp.value='';document.getElementById('chatOpts').innerHTML='';
+  const l=text.toLowerCase();
+  let k='default';
+  if(l.includes('web')||l.includes('website')||l.includes('design'))k='web design';
+  else if(l.includes('cv')||l.includes('resume'))k='cv';
+  else if(l.includes('product')||l.includes('tool')||l.includes('app'))k='products';
+  else if(l.includes('price')||l.includes('cost')||l.includes('how much'))k='pricing';
+  else if(l.includes('discount')||l.includes('offer')||l.includes('promo'))k='discount';
+  else if(l.includes('contact')||l.includes('reach')||l.includes('call'))k='contact';
+  else if(l.includes('custom')||l.includes('software')||l.includes('build'))k='custom';
+  const r=BR[k];typing();setTimeout(()=>{rmTyping();addMsg('bot',r.r);setTimeout(()=>showOpts(r.o),300);},800);
+}
+
+// SAVED LOGIN
+const sv=localStorage.getItem('rfClient');
+if(sv){document.getElementById('loginBtn').textContent='⭐ '+JSON.parse(sv).name;}
+setTimeout(()=>{if(!chatOpen)document.getElementById('chatBadge').style.display='flex';},5000);
+</script>
+</body>
+</html>
